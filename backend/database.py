@@ -1,12 +1,14 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# ⚠️ CAMBIÁ TU_PASSWORD POR TU CONTRASEÑA REAL
-SQLALCHEMY_DATABASE_URL = (
-    "postgresql://postgres:postgres@localhost:5432/control_gastos"
-)
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+# 👇 ESTA LÍNEA ES CLAVE
+if not DATABASE_URL:
+    raise RuntimeError("DATABASE_URL no está definida")
+
+engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
     autocommit=False,
